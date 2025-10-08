@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Mandis</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 18px;
+            text-align: left;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        #search {
+            margin: 20px 0;
+            padding: 10px;
+            width: 100%;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Available Mandis</h1>
+        <input type="text" id="search" placeholder="Search for Mandis..." onkeyup="filterTable()">
+
+        <table id="mandiTable">
+            <thead>
+                <tr>
+                    <th>Mandi Name</th>
+                    <th>Location</th>
+                    <th>Phone Number</th>
+                    <th>Mandi License ID</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr onclick="highlightRow(this)">
+                    <td>Mandi A</td>
+                    <td>Location A</td>
+                    <td>+91 1234567890</td>
+                    <td>LIC1234A</td>
+                </tr>
+                <tr onclick="highlightRow(this)">
+                    <td>Mandi B</td>
+                    <td>Location B</td>
+                    <td>+91 2345678901</td>
+                    <td>LIC2345B</td>
+                </tr>
+                <tr onclick="highlightRow(this)">
+                    <td>Mandi C</td>
+                    <td>Location C</td>
+                    <td>+91 3456789012</td>
+                    <td>LIC3456C</td>
+                </tr>
+                <tr onclick="highlightRow(this)">
+                    <td>Mandi D</td>
+                    <td>Location D</td>
+                    <td>+91 4567890123</td>
+                    <td>LIC4567D</td>
+                </tr>
+                <!-- Add more mandi rows as needed -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        function filterTable() {
+            const searchInput = document.getElementById('search').value.toLowerCase();
+            const rows = document.querySelectorAll('#mandiTable tbody tr');
+
+            rows.forEach(row => {
+                const cells = row.getElementsByTagName('td');
+                let textContent = '';
+                for (let i = 0; i < cells.length; i++) {
+                    textContent += cells[i].textContent.toLowerCase() + ' ';
+                }
+
+                if (textContent.includes(searchInput)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        function highlightRow(row) {
+            const rows = document.querySelectorAll('#mandiTable tbody tr');
+            rows.forEach(r => r.style.backgroundColor = '');
+
+            row.style.backgroundColor = '#d0f0c0'; // Highlight color
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Transportation Services</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background:url('mountain.jpg') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            max-width: 800px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .search-sort-container {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .search-sort-container input,
+        .search-sort-container select {
+            padding: 10px;
+            margin: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .transportation-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .transportation-item {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 15px;
+        }
+
+        .transportation-item:last-child {
+            border-bottom: none;
+        }
+
+        .transportation-info {
+            text-align: left;
+            margin-bottom: 10px;
+        }
+
+        .transportation-info p {
+            margin: 5px 0;
+        }
+
+        .call-button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .call-button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Nearby Transportation Services</h1>
+
+        <!-- Search and Sort Section -->
+        <div class="search-sort-container">
+            <input type="text" id="searchInput" placeholder="Search by name" onkeyup="filterServices()">
+            <select id="sortSelect" onchange="sortServices()">
+                <option value="">Sort by</option>
+                <option value="name">Name</option>
+                <option value="charges">Charges</option>
+            </select>
+        </div>
+
+        <!-- Transportation List -->
+        <ul class="transportation-list" id="transportationList">
+            <!-- Example Transportation Service 1 -->
+            <li class="transportation-item" data-name="Quick Transport" data-charges="500">
+                <div class="transportation-info">
+                    <p><strong>Name:</strong> Quick Transport</p>
+                    <p><strong>Contact Number:</strong> +91 9876543210</p>
+                    <p><strong>Charges:</strong> ₹500 per trip</p>
+                </div>
+                <a href="tel:+919876543210" class="call-button">Call Now</a>
+            </li>
+
+            <!-- Example Transportation Service 2 -->
+            <li class="transportation-item" data-name="Reliable Movers" data-charges="450">
+                <div class="transportation-info">
+                    <p><strong>Name:</strong> Reliable Movers</p>
+                    <p><strong>Contact Number:</strong> +91 9123456780</p>
+                    <p><strong>Charges:</strong> ₹450 per trip</p>
+                </div>
+                <a href="tel:+919123456780" class="call-button">Call Now</a>
+            </li>
+
+            <!-- Example Transportation Service 3 -->
+            <li class="transportation-item" data-name="Fast Track Logistics" data-charges="550">
+                <div class="transportation-info">
+                    <p><strong>Name:</strong> Fast Track Logistics</p>
+                    <p><strong>Contact Number:</strong> +91 9234567890</p>
+                    <p><strong>Charges:</strong> ₹550 per trip</p>
+                </div>
+                <a href="tel:+919234567890" class="call-button">Call Now</a>
+            </li>
+
+            <!-- Add more transportation services as needed -->
+        </ul>
+    </div>
+
+    <script>
+        function filterServices() {
+            const searchInput = document.getElementById('searchInput').value.toLowerCase();
+            const items = document.querySelectorAll('.transportation-item');
+            items.forEach(item => {
+                const name = item.getAttribute('data-name').toLowerCase();
+                item.style.display = name.includes(searchInput) ? 'block' : 'none';
+            });
+        }
+
+        function sortServices() {
+            const sortBy = document.getElementById('sortSelect').value;
+            const list = document.getElementById('transportationList');
+            const items = Array.from(list.querySelectorAll('.transportation-item'));
+            const sortedItems = items.sort((a, b) => {
+                const aValue = sortBy === 'charges' ? parseInt(a.getAttribute('data-charges')) : a.getAttribute('data-name').toLowerCase();
+                const bValue = sortBy === 'charges' ? parseInt(b.getAttribute('data-charges')) : b.getAttribute('data-name').toLowerCase();
+                return aValue > bValue ? 1 : -1;
+            });
+            list.innerHTML = '';
+            sortedItems.forEach(item => list.appendChild(item));
+        }
+    </script>
+
+</body>
+</html>

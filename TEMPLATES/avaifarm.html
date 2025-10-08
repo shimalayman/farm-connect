@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Farmers</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('mountain.jpg') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            max-width: 800px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .farmer-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .farmer-item {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .farmer-item button {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .farmer-item button:hover {
+            background-color: #45a049;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .modal-content h2 {
+            margin-top: 0;
+        }
+
+        .modal-content button.close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #f44336;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        function openProfile(name, location, phone, rating) {
+            var modal = document.getElementById("profileModal");
+            var profileName = document.getElementById("profileName");
+            var profileLocation = document.getElementById("profileLocation");
+            var profilePhone = document.getElementById("profilePhone");
+            var profileRating = document.getElementById("profileRating");
+
+            profileName.textContent = "Name: " + name;
+            profileLocation.textContent = "Location: " + location;
+            profilePhone.textContent = "Phone: " + phone;
+            profileRating.textContent = "Rating: " + rating;
+
+            modal.style.display = "flex";
+        }
+
+        function closeProfile() {
+            var modal = document.getElementById("profileModal");
+            modal.style.display = "none";
+        }
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Available Farmers</h1>
+        <ul class="farmer-list">
+            <!-- Example Farmer -->
+            <li class="farmer-item">
+                Farmer 1 - Locality A
+                <button onclick="openProfile('Farmer 1', 'Locality A', '79040 55063', '4.5')">View Profile</button>
+            </li>
+            <li class="farmer-item">
+                Farmer 2 - Locality B
+                <button onclick="openProfile('Farmer 2', 'Locality B', '98949 08586', '4.0')">View Profile</button>
+            </li>
+            <li class="farmer-item">
+                Farmer 3 - Locality C
+                <button onclick="openProfile('Farmer 3', 'Locality C', '99949 30484', '4.8')">View Profile</button>
+            </li>
+            <!-- Add more farmers as needed -->
+        </ul>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <button class="close" onclick="closeProfile()">×</button>
+            <h2>Farmer Profile</h2>
+            <p id="profileName"></p>
+            <p id="profileLocation"></p>
+            <p id="profilePhone"></p>
+            <p id="profileRating"></p>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Login - FarmConnect</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('farmer.jpg') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 10px;
+            color: #555;
+            text-align: left;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        input[type="submit"] {
+            padding: 12px 24px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        .signup-link {
+            margin-top: 15px;
+            color: #333;
+        }
+
+        .signup-link a {
+            color: #4CAF50;
+            text-decoration: none;
+        }
+
+        .error-message {
+            color: #f44336;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Farmer Login</h1>
+        <form id="loginForm" onsubmit="return validateForm()">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" minlength='5' maxlength='20' required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" minlength='5' maxlength='20' required>
+
+            <input type="submit" value="Login">
+            <p id="error-message" class="error-message"></p>
+        </form>
+
+        <p class="signup-link">If new, <a href="signup.html">Sign Up</a></p> <!-- Link to Sign-Up Page -->
+    </div>
+
+    <script>
+        function validateForm() {
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
+            var errorMessage = document.getElementById("error-message");
+
+            // Clear previous error message
+            errorMessage.textContent = "";
+
+            // Check if fields are empty
+            if (username === "" || password === "") {
+                errorMessage.textContent = "Both fields are required.";
+                return false; // Prevent form submission
+            }
+
+            // Form is valid, redirect to another page
+            window.location.href = "available-aggregators.html"; // Replace with your desired URL
+            return false; // Prevent form submission for demo purposes
+        }
+    </script>
+
+</body>
+</html>

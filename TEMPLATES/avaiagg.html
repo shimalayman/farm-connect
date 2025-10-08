@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Aggregators</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            background: url('cow.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+        .container {
+            padding: 20px;
+            max-width: 800px;
+            margin: auto;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        h1 {
+            color: #333;
+        }
+        .aggregator-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .aggregator-list li {
+            margin: 15px 0;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            position: relative;
+        }
+        .aggregator-list button {
+            margin-top: 10px;
+            padding: 8px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .aggregator-list button:hover {
+            background-color: #45a049;
+        }
+        .profile {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #eef;
+            border: 1px solid #ccd;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Available Aggregators</h1>
+        <ul class="aggregator-list">
+            <li>
+                <strong>John Doe</strong>
+                <button onclick="toggleProfile('profile1')">View Profile</button>
+                <div id="profile1" class="profile">
+                    <p><strong>Name:</strong> John Doe</p>
+                    <p><strong>Phone Number:</strong> +1 234 567 8901</p>
+                    <p><strong>Rating:</strong> 4.5/5</p>
+                </div>
+            </li>
+            <li>
+                <strong>Jane Smith</strong>
+                <button onclick="toggleProfile('profile2')">View Profile</button>
+                <div id="profile2" class="profile">
+                    <p><strong>Name:</strong> Jane Smith</p>
+                    <p><strong>Phone Number:</strong> +1 987 654 3210</p>
+                    <p><strong>Rating:</strong> 4.7/5</p>
+                </div>
+            </li>
+            <li>
+                <strong>Michael Brown</strong>
+                <button onclick="toggleProfile('profile3')">View Profile</button>
+                <div id="profile3" class="profile">
+                    <p><strong>Name:</strong> Michael Brown</p>
+                    <p><strong>Phone Number:</strong> +1 555 123 4567</p>
+                    <p><strong>Rating:</strong> 4.3/5</p>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        function toggleProfile(profileId) {
+            var profile = document.getElementById(profileId);
+            profile.style.display = (profile.style.display === "none" || profile.style.display === "") ? "block" : "none";
+        }
+    </script>
+
+</body>
+</html>

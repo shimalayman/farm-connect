@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Connect</title>
+    <style>
+        /* Basic styling for the menu and main content */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('cycle.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+        .menu-bar {
+           
+            overflow: hidden;
+        }
+        .menu-bar a {
+            float: left;
+            display: block;
+            color: #f2f2f2;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+        .menu-bar a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+        .main-section {
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            color: #333;
+        }
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding-top: 60px;
+        }
+        .modal-content {
+            background-color: #fff;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 500px;
+            border-radius: 10px;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        // Function to handle menu navigation
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+
+        // Function to open the modal
+        function openModal() {
+            document.getElementById("contactModal").style.display = "block";
+        }
+
+        // Function to close the modal
+        function closeModal() {
+            document.getElementById("contactModal").style.display = "none";
+        }
+
+        // Close the modal if the user clicks outside of it
+        window.onclick = function(event) {
+            var modal = document.getElementById("contactModal");
+            if (event.target === modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Menu Bar -->
+    <div class="menu-bar">
+        <a href="javascript:void(0)" onclick="navigateTo('avaiagg.html')">Available Aggregators</a>
+        <a href="javascript:void(0)" onclick="navigateTo('place_bidding.html')">Place Bidding</a>
+        <a href="javascript:void(0)" onclick="navigateTo('available_mandis.html')">Available Mandis</a>
+        <a href="javascript:void(0)" onclick="navigateTo('support.html')">Support</a>
+    </div>
+
+    <!-- Main Section -->
+    <div class="main-section">
+        <h1>WELCOME TO FARMER CONNECT</h1>
+        <p>| ROOTED IN GROWTH | COMMITTED TO FARMERS |</p>
+        <p>
+            At Farm Connection, we are dedicated to empowering farmers by connecting them directly with trusted 
+            aggregators in the garlic industry. Our platform is designed to facilitate smooth and transparent transactions, 
+            ensuring that farmers get the best value for their hard work while providing aggregators with access to 
+            high-quality garlic sourced directly from the fields. 
+        </p>
+        <p><strong>VISION</strong></p>
+        <p>
+            To empower farmers by creating a transparent, equitable, and efficient platform that connects them directly with aggregators, enabling sustainable growth, fair pricing, and a thriving agricultural ecosystem.
+        </p>
+        <p><strong>WHY CHOOSE FARM CONNECT?</strong></p>
+        <ul>
+            <li>Direct Access to Farmers: We connect you with a network of experienced garlic farmers, ensuring fresh and high-quality produce.</li>
+            <li>Transparent Transactions: Our platform ensures transparency in pricing and terms, fostering trust between farmers and aggregators.</li>
+            <li>Sustainable Practices: We support farmers who adhere to sustainable farming practices, contributing to a healthier environment.</li>
+            <li>Reliable Mediation: Our team facilitates smooth communication and negotiation, ensuring both parties achieve mutually beneficial agreements.</li>
+        </ul>
+
+        <h2>OUR SERVICES</h2>
+        <ul>
+            <li>Farmer-Aggregator Connections: Directly connect with farmers ready to supply fresh garlic.</li>
+            <li>Mediation and Support: We assist in negotiations and ensure clear communication throughout the process.</li>
+            <li>Quality Assurance: We verify the quality of the produce to meet the standards required by aggregators.</li>
+            <li>Logistics Coordination: We help coordinate the logistics, ensuring timely and efficient delivery of produce.</li>
+        </ul>
+
+        <p>Whether you’re a farmer looking to reach new markets or an aggregator seeking reliable suppliers, Farm Connection is your trusted partner. Together, we can build a thriving network that benefits everyone in the garlic supply chain.</p>
+
+        <button onclick="openModal()">Contact Us</button>
+    </div>
+
+    <!-- Modal for Contact Information -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Contact Us</h2>
+            <p>Email: info@farmconnect.com</p>
+            <p>Phone: +123 456 7890</p>
+            <p>Address: 123 FarmConnect Lane, Agricultural City, AC 12345</p>
+        </div>
+    </div>
+
+</body>
+</html>

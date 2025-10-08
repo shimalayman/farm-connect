@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiple Auctions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            max-width: 800px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .product-info {
+            margin-bottom: 20px;
+        }
+
+        .bid-form {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .bid-form input[type="number"] {
+            padding: 10px;
+            width: 60%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .bid-form input[type="submit"] {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .current-highest-bid {
+            font-size: 1.5em;
+            color: #4CAF50;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>PRODUCT AUCTION</h1>
+
+    <!-- Auction for Product 1 -->
+    <div class="container" id="product1">
+        <h2>Product 1: Premium Garlic</h2>
+        <div class="product-info">
+            <p><strong>Starting Price:</strong> ₹500</p>
+            <p id="highestBidText1">Current Highest Bid: ₹500</p>
+        </div>
+
+        <form class="bid-form" id="form1" onsubmit="placeBid(event, 1)">
+            <input type="number" id="bidAmount1" placeholder="Enter your bid" required>
+            <input type="submit" value="Place Bid">
+        </form>
+
+        <div class="current-highest-bid" id="currentHighestBid1">Highest Bid: ₹500</div>
+    </div>
+
+    <!-- Auction for Product 2 -->
+    <div class="container" id="product2">
+        <h2>Product 2: Organic Garlic</h2>
+        <div class="product-info">
+            <p><strong>Starting Price:</strong> ₹300</p>
+            <p id="highestBidText2">Current Highest Bid: ₹300</p>
+        </div>
+
+        <form class="bid-form" id="form2" onsubmit="placeBid(event, 2)">
+            <input type="number" id="bidAmount2" placeholder="Enter your bid" required>
+            <input type="submit" value="Place Bid">
+        </form>
+
+        <div class="current-highest-bid" id="currentHighestBid2">Highest Bid: ₹300</div>
+    </div>
+
+    <!-- Auction for Product 3 -->
+    <div class="container" id="product3">
+        <h2>Product 3: Mountain Garlic</h2>
+        <div class="product-info">
+            <p><strong>Starting Price:</strong> ₹200</p>
+            <p id="highestBidText3">Current Highest Bid: ₹200</p>
+        </div>
+
+        <form class="bid-form" id="form3" onsubmit="placeBid(event, 3)">
+            <input type="number" id="bidAmount3" placeholder="Enter your bid" required>
+            <input type="submit" value="Place Bid">
+        </form>
+
+        <div class="current-highest-bid" id="currentHighestBid3">Highest Bid: ₹200</div>
+    </div>
+
+    <script>
+        // Initial starting bids for each product
+        const highestBids = {
+            1: 500,  // Product 1
+            2: 300,  // Product 2
+            3: 200   // Product 3
+        };
+
+        function placeBid(event, productId) {
+            event.preventDefault();
+            
+            const bidInput = document.getElementById("bidAmount" + productId);
+            const bidAmount = parseInt(bidInput.value, 10);
+
+            if (isNaN(bidAmount) || bidAmount <= highestBids[productId]) {
+                alert("Please enter an amount greater than the current highest bid.");
+                return;
+            }
+
+            highestBids[productId] = bidAmount;
+
+            // Update the current highest bid displayed on the page
+            document.getElementById("highestBidText" + productId).textContent = "Current Highest Bid: ₹" + highestBids[productId];
+            document.getElementById("currentHighestBid" + productId).textContent = "Highest Bid: ₹" + highestBids[productId];
+
+            // Clear the bid input field
+            bidInput.value = "";
+        }
+    </script>
+
+</body>
+</html>

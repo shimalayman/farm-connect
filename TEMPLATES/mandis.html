@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Mandis - FarmConnect</title>
+    <style>
+        /* Common Styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image: url('garlic.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .nav-menu {
+            width: 100%;
+            background-color: #4CAF50;
+            padding: 10px 0;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #ddd;
+        }
+
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            max-width: 800px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .mandi-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .mandi-item {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 15px;
+        }
+
+        .search-container {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .search-container input {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-menu">
+        <a href="index.html">Home</a>
+        <a href="aggregators.html">Available Aggregators</a>
+        <a href="bidding.html">Products Available for Bidding</a>
+    </div>
+
+    <div class="container">
+        <h1>Available Mandis</h1>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search mandis..." onkeyup="filterMandis()">
+        </div>
+        <ul class="mandi-list" id="mandiList">
+            <li class="mandi-item">Mandi 1 - Location A</li>
+            <li class="mandi-item">Mandi 2 - Location B</li>
+            <li class="mandi-item">Mandi 3 - Location C</li>
+            <!-- Add more mandis as needed -->
+        </ul>
+    </div>
+
+    <script>
+        function filterMandis() {
+            var input, filter, ul, li, textValue;
+            input = document.getElementById('searchInput');
+            filter = input.value.toUpperCase();
+            ul = document.getElementById("mandiList");
+            li = ul.getElementsByTagName('li');
+
+            for (var i = 0; i < li.length; i++) {
+                textValue = li[i].textContent || li[i].innerText;
+                if (textValue.toUpperCase().indexOf(filter) > -1) {
+                    li[i].style.display = "";
+                } else {
+                    li[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>

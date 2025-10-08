@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - Farm Connect</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background:url('cow.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1, h2 {
+            color: #4CAF50;
+            text-align: center;
+        }
+        .faq-section {
+            margin-bottom: 40px;
+        }
+        .faq-section h2 {
+            margin-bottom: 20px;
+        }
+        .faq-item {
+            margin-bottom: 20px;
+        }
+        .faq-item h3 {
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        .faq-item p {
+            display: none;
+            margin: 0;
+            padding-left: 20px;
+        }
+        .contact-section {
+            margin-bottom: 40px;
+        }
+        .contact-info {
+            margin-bottom: 20px;
+        }
+        .support-form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .support-form input, .support-form textarea, .support-form button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        .support-form button {
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+        .support-form button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Support</h1>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-item">
+                <h3>How do I register as a farmer on Farm Connect?</h3>
+                <p>To register as a farmer, go to the registration page and fill in your details. You will receive a confirmation email with further instructions.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How can I contact an aggregator?</h3>
+                <p>Aggregators can be contacted directly through their profiles listed on the Available Aggregators page. Each profile includes contact information.</p>
+            </div>
+            <div class="faq-item">
+                <h3>What should I do if I encounter an issue with a transaction?</h3>
+                <p>If you encounter an issue with a transaction, please contact our support team through the form below, or call us directly at the provided phone number.</p>
+            </div>
+        </div>
+
+        <!-- Contact Information Section -->
+        <div class="contact-section">
+            <h2>Contact Information</h2>
+            <div class="contact-info">
+                <p><strong>Phone:</strong> +91 9876543210</p>
+                <p><strong>Email:</strong> support@farmconnect.com</p>
+                <p><strong>Address:</strong> 123 Farm Connect Avenue, Agriville, India</p>
+            </div>
+        </div>
+
+        <!-- Support Form Section -->
+        <div class="support-form">
+            <h2>Need More Help? Contact Us</h2>
+            <form id="supportForm">
+                <input type="text" id="name" name="name" placeholder="Your Name" required>
+                <input type="email" id="email" name="email" placeholder="Your Email" required>
+                <textarea id="message" name="message" rows="6" placeholder="Your Message" required></textarea>
+                <button type="submit">Submit</button>
+            </form>
+            <p id="confirmationMessage" style="display: none; color: #4CAF50; text-align: center;">Thank you for contacting us! We will get back to you soon.</p>
+        </div>
+    </div>
+
+    <script>
+        // Toggle FAQ answers
+        const faqItems = document.querySelectorAll('.faq-item h3');
+        faqItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const answer = item.nextElementSibling;
+                answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+            });
+        });
+
+        // Form submission handling
+        document.getElementById('supportForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the form from submitting the traditional way
+
+            // Display the confirmation message
+            document.getElementById('confirmationMessage').style.display = 'block';
+
+            // Optionally, you can reset the form fields
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>

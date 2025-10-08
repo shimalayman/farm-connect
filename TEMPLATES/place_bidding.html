@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Aggregators - Chatbot Auction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('mountain.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+        .container {
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        #chatbot {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+        #chatbox {
+            height: 300px;
+            padding: 10px;
+            overflow-y: scroll;
+        }
+        .message {
+            margin: 5px 0;
+            padding: 8px;
+            border-radius: 5px;
+        }
+        .user-message {
+            background-color: #d1e7dd;
+            text-align: right;
+        }
+        .bot-message {
+            background-color: #e2e3e5;
+            text-align: left;
+        }
+        #inputBox {
+            width: 70%;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+        }
+        #sendButton {
+            padding: 8px 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+        #showChatbotButton {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007BFF;
+            color: white;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        #biddingSection {
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #fafafa;
+        }
+        .product-summary {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #eef;
+            border: 1px solid #ccd;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>PLACE BIDDING</h1>
+        <button id="showChatbotButton" onclick="toggleChatbot()">Start Auction Process</button>
+
+        <div id="chatbot">
+            <div id="chatbox"></div>
+            <input type="text" id="inputBox" placeholder="Type your answer...">
+            <button id="sendButton" onclick="sendMessage()">Send</button>
+        </div>
+
+        <div id="biddingSection">
+            <h2>Products Available for Bidding</h2>
+            <div id="summaryContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            "What type of garlic have you harvested?",
+            "What is the quantity available (in kg)?",
+            "What is the starting bid price?",
+            "What is the quality of the product (e.g., A, B, C)?",
+            "What is your preferred payment mode?"
+        ];
+        let currentQuestion = 0;
+        let answers = [];
+
+        function toggleChatbot() {
+            const chatbot = document.getElementById("chatbot");
+            chatbot.style.display = chatbot.style.display === "none" || chatbot.style.display === "" ? "block" : "none";
+            if (chatbot.style.display === "block") {
+                startChat();
+            }
+        }
+
+        function startChat() {
+            const chatbox = document.getElementById("chatbox");
+            chatbox.innerHTML = `<div class="message bot-message">${questions[currentQuestion]}</div>`;
+        }
+
+        function sendMessage() {
+            const inputBox = document.getElementById("inputBox");
+            const message = inputBox.value.trim();
+            if (message === "") return;
+
+            // Display user's message
+            const chatbox = document.getElementById("chatbox");
+            chatbox.innerHTML += `<div class="message user-message">${message}</div>`;
+            answers.push(message);
+            inputBox.value = "";
+
+            // Display bot's message
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                setTimeout(() => {
+                    chatbox.innerHTML += `<div class="message bot-message">${questions[currentQuestion]}</div>`;
+                    chatbox.scrollTop = chatbox.scrollHeight;
+                }, 500);
+            } else {
+                summarizeConversation();
+                resetChatbot(); // Reset for the next auction
+            }
+
+            chatbox.scrollTop = chatbox.scrollHeight;
+        }
+
+        function summarizeConversation() {
+            const summaryContainer = document.getElementById("summaryContainer");
+            
+            const productSummary = document.createElement("div");
+            productSummary.classList.add("product-summary");
+
+            productSummary.innerHTML = `
+                <h3>Product Name:</h3> <p>${answers[0]}</p>
+                <h3>Quantity:</h3> <p>${answers[1]} kg</p>
+                <h3>Starting Bid Price:</h3> <p>₹${answers[2]}</p>
+                <h3>Quality:</h3> <p>${answers[3]}</p>
+            `;
+            
+            summaryContainer.appendChild(productSummary);
+        }
+
+        function resetChatbot() {
+            // Reset the chatbot for the next auction
+            currentQuestion = 0;
+            answers = [];
+            const chatbox = document.getElementById("chatbox");
+            chatbox.innerHTML = "";
+            document.getElementById("inputBox").value = "";
+            toggleChatbot(); // Hide the chatbot after summarization
+        }
+    </script>
+
+</body>
+</html>
